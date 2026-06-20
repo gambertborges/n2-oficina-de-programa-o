@@ -1,0 +1,342 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --fundo: #0d0d0d;
+    --fundo2: #151515;
+    --card: #1f1f1f;
+    --card2: #292929;
+    --verde: #00ff88;
+    --verde2: #00c86b;
+    --texto: #ffffff;
+    --cinza: #cfcfcf;
+    --borda: #333333;
+    --vermelho: #ff4d4d;
+}
+
+body {
+    min-height: 100vh;
+    background: linear-gradient(135deg, var(--fundo), var(--fundo2));
+    color: var(--texto);
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+.topo {
+    width: 100%;
+    padding: 18px 7%;
+    background: #050505;
+    border-bottom: 1px solid #222;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+}
+
+.logo {
+    color: var(--verde);
+    font-size: 26px;
+    font-weight: bold;
+}
+
+.menu {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.menu-btn,
+.btn {
+    border: none;
+    border-radius: 10px;
+    padding: 12px 18px;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.menu-btn {
+    background: transparent;
+    color: var(--texto);
+    border: 1px solid var(--borda);
+}
+
+.menu-btn:hover,
+.menu-btn.ativo {
+    background: var(--verde);
+    color: #000;
+}
+
+.container {
+    width: min(1100px, 92%);
+    margin: 35px auto;
+}
+
+.hero {
+    display: grid;
+    grid-template-columns: 1.3fr 0.9fr;
+    gap: 24px;
+    align-items: center;
+}
+
+.card,
+.form-card,
+.treino-card,
+.dado {
+    background: var(--card);
+    border: 1px solid var(--borda);
+    border-radius: 18px;
+    padding: 24px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+}
+
+.tag {
+    color: var(--verde);
+    font-weight: bold;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    font-size: 13px;
+}
+
+h1 {
+    font-size: 42px;
+    margin: 14px 0;
+    line-height: 1.1;
+}
+
+h2,
+h3 {
+    color: var(--verde);
+    margin-bottom: 12px;
+}
+
+p {
+    color: var(--cinza);
+    line-height: 1.6;
+}
+
+.acoes {
+    margin-top: 20px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.btn {
+    background: var(--verde);
+    color: #000;
+}
+
+.btn:hover {
+    background: var(--verde2);
+    transform: translateY(-2px);
+}
+
+.btn.secundario {
+    background: transparent;
+    color: var(--verde);
+    border: 1px solid var(--verde);
+}
+
+.btn.perigo {
+    background: var(--vermelho);
+    color: #fff;
+}
+
+.btn.full {
+    width: 100%;
+    margin-top: 12px;
+}
+
+.grid-3 {
+    margin-top: 24px;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+}
+
+.form-card {
+    width: min(650px, 100%);
+    margin: 0 auto;
+}
+
+form {
+    margin-top: 18px;
+}
+
+label {
+    display: block;
+    margin: 14px 0 6px;
+    font-weight: bold;
+}
+
+input,
+select {
+    width: 100%;
+    padding: 13px;
+    border-radius: 10px;
+    border: 1px solid var(--borda);
+    background: #111;
+    color: white;
+    outline: none;
+    font-size: 16px;
+}
+
+input:focus,
+select:focus {
+    border-color: var(--verde);
+}
+
+.mensagem {
+    margin-top: 15px;
+    padding: 12px;
+    border-radius: 10px;
+    display: none;
+}
+
+.mensagem.sucesso {
+    display: block;
+    background: rgba(0, 255, 136, 0.12);
+    color: var(--verde);
+    border: 1px solid var(--verde);
+}
+
+.mensagem.erro {
+    display: block;
+    background: rgba(255, 77, 77, 0.12);
+    color: var(--vermelho);
+    border: 1px solid var(--vermelho);
+}
+
+.dados-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 14px;
+    margin-top: 18px;
+}
+
+.dado {
+    background: var(--card2);
+    box-shadow: none;
+}
+
+.dado span {
+    display: block;
+    color: var(--cinza);
+    font-size: 13px;
+    margin-bottom: 6px;
+}
+
+.dado strong {
+    color: var(--verde);
+    font-size: 20px;
+}
+
+.resultado-treino {
+    display: grid;
+    gap: 16px;
+}
+
+.treino-card.destaque {
+    background: linear-gradient(135deg, #1f1f1f, #123322);
+    border-color: var(--verde);
+}
+
+.treino-card {
+    transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
+}
+
+.treino-card.concluido {
+    border-color: var(--verde2);
+    background: linear-gradient(135deg, rgba(0,200,120,0.06), rgba(0,150,80,0.03));
+    box-shadow: 0 8px 24px rgba(0,200,120,0.06);
+    transform: translateY(-2px);
+}
+
+.treino-card.concluido h2::after {
+    content: " • Concluído";
+    color: var(--verde2);
+    font-size: 13px;
+    font-weight: 700;
+    margin-left: 8px;
+}
+
+.treino-card.concluido li {
+    text-decoration: line-through;
+    opacity: 0.85;
+}
+
+.treino-card.concluido .btn {
+    background: transparent;
+    color: var(--verde2);
+    border: 1px solid rgba(0,200,120,0.25);
+}
+
+.treino-card ul {
+    margin-left: 20px;
+    margin-top: 10px;
+}
+
+.treino-card li {
+    margin-bottom: 9px;
+    color: #eeeeee;
+}
+
+.treino-meta {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    margin-top: 18px;
+}
+
+.meta-item {
+    background: rgba(0, 255, 136, 0.08);
+    border: 1px solid rgba(0, 255, 136, 0.25);
+    border-radius: 12px;
+    padding: 14px;
+}
+
+.meta-item span {
+    display: block;
+    color: var(--cinza);
+    font-size: 13px;
+    margin-bottom: 5px;
+}
+
+.meta-item strong {
+    color: var(--verde);
+}
+
+.vazio {
+    text-align: center;
+    padding: 40px 20px;
+}
+
+@media (max-width: 800px) {
+    .topo,
+    .hero,
+    .grid-3,
+    .dados-grid,
+    .treino-meta {
+        grid-template-columns: 1fr;
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    h1 {
+        font-size: 32px;
+    }
+
+    .menu,
+    .acoes {
+        flex-direction: column;
+    }
+
+    .menu-btn,
+    .btn {
+        width: 100%;
+    }
+}
